@@ -1,7 +1,7 @@
 # Puppet Name: <%= @title %>
 #
 [<%= @inputtype -%>://<%= @target %>]
-_meta = input_host::<%= scope['::hostname'] %> input_name::<%= @title %>
+_meta = input_host::<%= scope @facts['networking']['hostname'] %> input_name::<%= @title %>
 <% if @inputtype !~ /splunktcp/ -%>
 disabled = <%= @disabled %>
 <% if @cache && @inputtype != 'monitor' -%>
