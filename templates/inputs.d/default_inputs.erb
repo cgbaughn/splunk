@@ -3,7 +3,7 @@
 <%
 dir  = scope['::splunk::dir']
 type = scope['::splunk::type']
-hostname = scope['facts']['networking']['hostname']
+hostname = @facts['networking']['hostname']
 -%>
 [default]
 <% if type =~ /forwarder/ -%>
